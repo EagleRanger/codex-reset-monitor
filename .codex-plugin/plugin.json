@@ -1,0 +1,14 @@
+{
+  "name": "codex-reset-monitor",
+  "version": "1.0.0",
+  "description": "Codex 重置信息追踪与提醒窗口",
+  "author": {
+    "name": "EagleRanger"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex 重置信息追踪与提醒窗口",
+    "shortDescription": "Codex 重置信息追踪与提醒窗口；复用固定共享组件。"
+  }
+}
