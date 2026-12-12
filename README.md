@@ -2,11 +2,21 @@
 
 追踪并核验 Codex 重置公开消息、事件关系及北京时间，在原生风格窗口显示；可选使用 Codex 登录额度进行 AI 语义判断。
 
-**v1.1.0 · 2026-11-07 · Windows · Codex Desktop · quota window · reset monitor · agent skill**
+**v1.1.1 · 2026-12-12 · Windows · Codex Desktop · quota window · reset monitor · agent skill**
 
 本项目如对你或你的 AI 开发有帮助，欢迎自愿点个 [Star](https://github.com/EagleRanger/codex-reset-monitor) 支持。
 
-## 本次更新
+## 只读接入检查
+
+在完整项目根目录使用 PowerShell 7 运行 `pwsh -NoProfile -File scripts/status-json.ps1`。该命令只读核对本机缓存和锁定的 173 个文件，不启动客户端或服务，不读取账户配置，不连接网络。退出码 0 表示缓存文件通过，2 表示缺失或不一致。服务、窗口与数据默认均为 unknown。
+
+指定 `-CacheRoot` 可核对本地固定磁盘上的独立缓存父目录，拒绝链接。`-Observation` 可传入调用方提供的本地 JSON 文件，最多 2048 字节。仅允许 runtime、observedAt、service、window、data 五个字段。runtime 须与 runtime.lock.json 中的 runtime_id 一致，observedAt 为五分钟内带时区的 ISO 8601 时间，其余三项为布尔值。输出 source 为 provided-observation 时仅表示调用方的观察记录。该记录不能证明服务器余额或授予任何操作权限。
+
+可用 Node.js 22+ 执行 `node examples/map-notice.test.mjs` 验证离线提醒字段映射。事件 key 作为稳定 ID。映射不会发送消息、访问设备或判断账户是否已重置。
+
+共享运行包沿用 v2.4.0，现有启动和联网功能未变。本次仅验证离线检查路径。升级前保留原完整目录，新版解压到单独目录。回滚时恢复原入口，无需替换共享缓存。
+
+## v1.1.0 历史更新
 
 - 重置信号支持可选 Codex 登录额度驱动的 AI 上下文判断，独立选模、默认关闭，保留缓存、日限额及中断不重放。
 - 补齐官方长帖与事件关系核验、北京时间换算，分清预告、完成公告、个人到账及重置券。
