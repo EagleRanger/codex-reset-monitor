@@ -1,14 +1,11 @@
 {
-  "schema_version": 1,
   "name": "codex-reset-monitor",
-  "version": "1.1.1",
-  "role": "reset-monitor",
-  "title": "Codex 重置信息追踪与提醒窗口",
-  "repository": "https://github.com/EagleRanger/codex-reset-monitor",
+  "version": "1.1.1-offline.1",
+  "variant": "offline-companion",
+  "observation_id": "codex-reset-monitor@1.1.1-offline.1",
+  "automatic_install": false,
+  "live_checks": false,
   "skills": [
     "skills/codex-reset-monitor"
-  ],
-  "runtime": "v2.4.0-813b2491d577",
-  "scope": "reset information tracking and reminder window",
-  "feature_isolation_claimed": false
+  ]
 }
